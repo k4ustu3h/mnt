@@ -4,6 +4,12 @@ import { M3eSelect } from "@m3e/react/select";
 
 import useSearch from "@/hooks/context/useSearch";
 
+function flushInitialSelectUpdate(select) {
+	if (select && !select.hasUpdated && select.isUpdatePending) {
+		select.performUpdate();
+	}
+}
+
 export default function SearchOptions({ disabled }) {
 	const { providers, searchProvider, setSearchProvider } = useSearch();
 
@@ -13,9 +19,10 @@ export default function SearchOptions({ disabled }) {
 		}
 	};
 
-	const isSelected = (key) =>
-		searchProvider === key ||
-		searchProvider?.toLowerCase() === key.toLowerCase();
+	const normalizedKey = searchProvider?.toLowerCase() || "google";
+	const selectedKey = Object.hasOwn(providers, normalizedKey)
+		? normalizedKey
+		: "google";
 
 	return (
 		<M3eFormField
@@ -31,10 +38,15 @@ export default function SearchOptions({ disabled }) {
 				disabled={disabled}
 				id="search-options"
 				onChange={handleChange}
-				value={searchProvider}
+				ref={flushInitialSelectUpdate}
+				value={selectedKey}
 			>
 				{Object.entries(providers).map(([key, provider]) => (
-					<M3eOption key={key} selected={isSelected(key)} value={key}>
+					<M3eOption
+						key={key}
+						selected={key === selectedKey}
+						value={key}
+					>
 						{provider.name}
 					</M3eOption>
 				))}
