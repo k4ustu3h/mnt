@@ -10,9 +10,9 @@
 		"preview": "vite preview"
 	},
 	"dependencies": {
-		"@icons-pack/react-simple-icons": "13.15.1",
-		"@m3e/react": "2.13.5",
-		"@nine-thirty-five/material-symbols-react": "2.6.0",
+		"@icons-pack/react-simple-icons": "13.16.0",
+		"@m3e/react": "2.13.7",
+		"@nine-thirty-five/material-symbols-react": "2.7.0",
 		"fast-average-color": "9.6.0",
 		"react": "19.3.1",
 		"react-dom": "19.3.1"
@@ -26,6 +26,6 @@
 		"eslint-plugin-react-hooks": "7.1.1",
 		"eslint-plugin-react-refresh": "0.5.8",
 		"globals": "17.14.0",
-		"vite": "8.3.8"
+		"vite": "8.4.0"
 	}
 }
