@@ -7,6 +7,41 @@ import urllib.request
 
 FIELD_SEP = "\x1f"
 
+SECTION_ORDER = [
+    "Added",
+    "Changed",
+    "Improved",
+    "Removed",
+    "Fixed",
+    "Localized",
+    "Other",
+]
+
+TYPE_TO_SECTION = {
+    "feat": "Added",
+    "change": "Changed",
+    "changed": "Changed",
+    "improve": "Improved",
+    "perf": "Improved",
+    "refactor": "Improved",
+    "style": "Improved",
+    "remove": "Removed",
+    "removed": "Removed",
+    "revert": "Removed",
+    "fix": "Fixed",
+    "i18n": "Localized",
+    "l10n": "Localized",
+    "locale": "Localized",
+    "localize": "Localized",
+    "build": "Other",
+    "chore": "Other",
+    "ci": "Other",
+    "docs": "Other",
+    "test": "Other",
+}
+
+COMMIT_TYPE_RE = re.compile(r"^([a-zA-Z0-9_-]+)(?:\([^)]*\))?!?:")
+
 
 def run(cmd: list[str]) -> str:
     result = subprocess.run(cmd, capture_output=True, text=True)
@@ -194,6 +229,29 @@ def get_commits(repo: str, latest_tag: str, head_sha: str) -> list[dict]:
     return commits
 
 
+def get_commit_section(title: str) -> str:
+    match = COMMIT_TYPE_RE.match(title.strip())
+    if not match:
+        return "Other"
+    commit_type = match.group(1).lower()
+    return TYPE_TO_SECTION.get(commit_type, "Other")
+
+
+def format_commit_line(repo: str, commit: dict) -> str:
+    title = commit["title"]
+    author = commit["author"]
+    author_text = f"@{author}" if commit["is_github_login"] else author
+
+    if commit["pr_number"]:
+        clean_title = re.sub(r"\s*\(#\d+\)\s*$", "", title)
+        ref = f"[#{commit['pr_number']}](https://github.com/{repo}/pull/{commit['pr_number']})"
+    else:
+        clean_title = title
+        ref = f"[`{commit['short_hash']}`](https://github.com/{repo}/commit/{commit['full_hash']})"
+
+    return f"- {clean_title} by {author_text} in {ref}"
+
+
 def generate_notes() -> str:
     repo = os.getenv("GH_REPO") or get_repo_from_remote() or "k4ustu3h/mnt"
     head_sha = os.getenv("GITHUB_SHA") or run(["git", "rev-parse", "HEAD"]) or ""
@@ -239,20 +297,18 @@ def generate_notes() -> str:
 
     lines.append(f"- **{len(contributors)} {contributor_label}** participated")
 
-    lines.append("\n### Commits")
+    grouped_commits: dict[str, list[dict]] = {section: [] for section in SECTION_ORDER}
     for commit in commits:
-        title = commit["title"]
-        author = commit["author"]
-        author_text = f"@{author}" if commit["is_github_login"] else author
+        section = get_commit_section(commit["title"])
+        grouped_commits[section].append(commit)
 
-        if commit["pr_number"]:
-            clean_title = re.sub(r"\s*\(#\d+\)\s*$", "", title)
-            ref = f"[#{commit['pr_number']}](https://github.com/{repo}/pull/{commit['pr_number']})"
-        else:
-            clean_title = title
-            ref = f"[`{commit['short_hash']}`](https://github.com/{repo}/commit/{commit['full_hash']})"
-
-        lines.append(f"- {clean_title} by {author_text} in {ref}")
+    for section in SECTION_ORDER:
+        section_commits = grouped_commits[section]
+        if not section_commits:
+            continue
+        lines.append(f"\n### {section}")
+        for commit in section_commits:
+            lines.append(format_commit_line(repo, commit))
 
     if latest_tag:
         lines.append(
