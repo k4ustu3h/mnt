@@ -13,6 +13,31 @@ and this project partially follows [Semantic Versioning](https://semver.org/spec
 - `Localized` - for updates related to translations, localization, or internationalization.
 - `Other` - for technical updates.
 
+## [v1.3.0](https://github.com/k4ustu3h/mnt/compare/v1.2.0...v1.3.0) - December 9, 2026
+
+### Added
+
+- Added a `Searchbar` component in `Widgets` built with `M3eSearchBar`, along with a `Show Searchbar` toggle under a new `Search` settings section (`SearchItem`) and `showSearchbar` state in `WidgetContext` ([@k4ustu3h](https://github.com/k4ustu3h)) ([d847639](https://github.com/k4ustu3h/mnt/commit/d847639602be818da75532433b5be1170425db98)), ([5b7b1fb](https://github.com/k4ustu3h/mnt/commit/5b7b1fb4212c98c6369334941461f3053b50fdca))
+- Added `SearchContext`, `useSearch`, `searchProviders.js`, and a `SearchOptions` selector supporting Google, DuckDuckGo, Bing, YouTube, and Wikipedia ([@k4ustu3h](https://github.com/k4ustu3h)) ([960ff15](https://github.com/k4ustu3h/mnt/commit/960ff1516a8b4f706fccaded9c3313088fc7f96c))
+
+### Improved
+
+- Updated `Searchbar` to display a dynamic leading icon (including a custom `Bing` icon) and placeholder matching the active search provider, and disabled `SearchOptions` when the searchbar is hidden ([@k4ustu3h](https://github.com/k4ustu3h)) ([b3106fc](https://github.com/k4ustu3h/mnt/commit/b3106fc57b340655eb463d2dcf1f000421165d8e)), ([0cddab0](https://github.com/k4ustu3h/mnt/commit/0cddab0f17f783a4977a5f1312132e3613a5fd52)), ([043f40e](https://github.com/k4ustu3h/mnt/commit/043f40e53049e0cab24cdb4e3231c23d934a16d)), ([e1ca6c3](https://github.com/k4ustu3h/mnt/commit/e1ca6c3c07b5b35ec55fe525ca0fe2b1c503435f))
+- Centered `Searchbar`, `Scallop`, and `Weather` horizontally in `Widgets` ([@k4ustu3h](https://github.com/k4ustu3h)) ([8c4f0cf](https://github.com/k4ustu3h/mnt/commit/8c4f0cf073da8438ca72c3e1b5456933a45ffc7c))
+- Moved the `m3e-select` dev-mode initial update flush from `SearchOptions` to an app-level `flushOnConnectDev` utility invoked in `App.jsx` ([@k4ustu3h](https://github.com/k4ustu3h)) ([d9f280c](https://github.com/k4ustu3h/mnt/commit/d9f280cb6a13c48ff2d55142129750e11a51f15e))
+
+### Fixed
+
+- Fixed Lorem Picsum photographer attribution not displaying by fetching `picsum-id` / seed metadata (and backfilling cached random wallpapers), dispatching `wallpaper-data-updated` events in `storageManager.js`, and scoping the `View more info` tooltip to NASA APOD in `WallpaperInfo` ([@k4ustu3h](https://github.com/k4ustu3h)) ([8f231c3](https://github.com/k4ustu3h/mnt/commit/8f231c39ecce7e795ba96b893c5d59d52dd799cd))
+- Fixed `m3e-select` class-field-shadowing error and normalized selected provider matching in `SearchOptions` ([@k4ustu3h](https://github.com/k4ustu3h)) ([8db6bf3](https://github.com/k4ustu3h/mnt/commit/8db6bf3cd9bf209f8bd884cf6e7f8ab05431f177))
+- Fixed dark mode styling on overlays by portaling `M3eTheme` into `document.body` in `ThemeWrapper`, centralizing `activeTheme` resolution in `ThemeContext`, and moving `#root` theme styles in `index.css` ([@k4ustu3h](https://github.com/k4ustu3h)) ([bfec1a8](https://github.com/k4ustu3h/mnt/commit/bfec1a8255941acd1725383768f4034ae21c367f))
+
+### Other
+
+- Docs: Updated `README.md` to fix badge spacing/outlines, trim whitespace around the GitHub badge, and document the Searchbar feature ([@k4ustu3h](https://github.com/k4ustu3h)) ([d2bb9c1](https://github.com/k4ustu3h/mnt/commit/d2bb9c1ea6fde49236e287be28ac67c6f556fbec)), ([ec2507d](https://github.com/k4ustu3h/mnt/commit/ec2507de232a276a48651c4c2f361a0859abc3e8)), ([e76ea07](https://github.com/k4ustu3h/mnt/commit/e76ea07b8b3dfbd8b1c8f3dc4c529bfafc0dbdfd))
+- CI/Docs: Added `nightly_notes.py` to `.github/workflows/build_nightly.yml` with commit-type grouping and merged dependency update lines ([@k4ustu3h](https://github.com/k4ustu3h)) ([98e9433](https://github.com/k4ustu3h/mnt/commit/98e9433d7f775f2b491f4eb5793652f9664f4de2)), ([dfce3e4](https://github.com/k4ustu3h/mnt/commit/dfce3e43a24c271d9d416a86235358e385481e8c)), ([c0a309e](https://github.com/k4ustu3h/mnt/commit/c0a309e5d8f3422590def6f0f13f2929b36e2169)), ([1e555ce](https://github.com/k4ustu3h/mnt/commit/1e555cea17656da2252b337e0bc899a9a83611c3))
+- Updated dependencies ([@k4ustu3h](https://github.com/k4ustu3h)) ([122917b](https://github.com/k4ustu3h/mnt/commit/122917b3273b7e41f55796865e73b318152c2509)), ([859e3fa](https://github.com/k4ustu3h/mnt/commit/859e3fa6c26e38db552900f02ae8e09bdfaef100)), ([d215162](https://github.com/k4ustu3h/mnt/commit/d215162682c0149bc1ba67df01fcb04a849959c3)), ([2ea2081](https://github.com/k4ustu3h/mnt/commit/2ea2081a679932bc6c8a4bdf76e0fc9b8e640bc4))
+
 ## [v1.2.0](https://github.com/k4ustu3h/mnt/compare/v1.1.1...v1.2.0) - October 23, 2026
 
 ### Added
