@@ -8,10 +8,16 @@ import UIContext from "@/contexts/UIContext";
 import WallpaperContext from "@/contexts/WallpaperContext";
 import WidgetContext from "@/contexts/WidgetContext";
 
+import flushOnConnectDev from "@/utils/flushOnConnectDev";
+
 import AppBar from "@/components/surfaces/AppBar";
 import Drawer from "@/components/surfaces/Drawer";
 import ThemeWrapper from "@/components/theme/ThemeWrapper";
 import Widgets from "@/components/layout/Widgets";
+
+if (import.meta.env.DEV) {
+	flushOnConnectDev(["m3e-select", "m3e-input-chip-set", "m3e-date-input"]);
+}
 
 export default function App() {
 	useEffect(() => {

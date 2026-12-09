@@ -4,12 +4,6 @@ import { M3eSelect } from "@m3e/react/select";
 
 import useSearch from "@/hooks/context/useSearch";
 
-function flushInitialSelectUpdate(select) {
-	if (select && !select.hasUpdated && select.isUpdatePending) {
-		select.performUpdate();
-	}
-}
-
 export default function SearchOptions({ disabled }) {
 	const { providers, searchProvider, setSearchProvider } = useSearch();
 
@@ -38,7 +32,6 @@ export default function SearchOptions({ disabled }) {
 				disabled={disabled}
 				id="search-options"
 				onChange={handleChange}
-				ref={flushInitialSelectUpdate}
 				value={selectedKey}
 			>
 				{Object.entries(providers).map(([key, provider]) => (
