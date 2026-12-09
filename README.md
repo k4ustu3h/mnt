@@ -23,6 +23,7 @@ A modern, fluid, and highly customizable New Tab extension crafted strictly arou
     - **NASA Astronomy:** Integrates the official NASA APOD (Astronomy Picture of the Day) for breathtaking daily cosmos imagery.
     - **Custom Uploads:** Bypass the cloud completely and upload your own local high-resolution images.
 - **Accessibility & Contrast:** Fine-tune the visual density of the UI with adjustable theme contrast levels (Standard, Medium, High) to ensure perfect legibility and accessibility against any background.
+- **Customizable Searchbar:** Search directly from your New Tab using an expressive M3E searchbar with selectable search providers (Google, DuckDuckGo, Bing, YouTube, and Wikipedia).
 - **Custom Widgets & Navigation:**
     - **Scallop Clock:** A 12-sided abstract geometric clock reflecting fluid hour, minute, and second mechanics.
     - **Weather Widget:** Live geolocation-driven forecast integration powered by Open-Meteo.
