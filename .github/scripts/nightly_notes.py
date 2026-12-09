@@ -41,6 +41,7 @@ TYPE_TO_SECTION = {
 }
 
 COMMIT_TYPE_RE = re.compile(r"^([a-zA-Z0-9_-]+)(?:\([^)]*\))?!?:")
+MERGE_COMMIT_TITLES = {"chore: update dependencies"}
 
 
 def run(cmd: list[str]) -> str:
@@ -237,19 +238,48 @@ def get_commit_section(title: str) -> str:
     return TYPE_TO_SECTION.get(commit_type, "Other")
 
 
-def format_commit_line(repo: str, commit: dict) -> str:
-    title = commit["title"]
+def get_clean_title(title: str, pr_number: str) -> str:
+    if pr_number:
+        return re.sub(r"\s*\(#\d+\)\s*$", "", title)
+    return title
+
+
+def format_author(commit: dict) -> str:
     author = commit["author"]
-    author_text = f"@{author}" if commit["is_github_login"] else author
+    return f"@{author}" if commit["is_github_login"] else author
 
+
+def format_commit_ref(repo: str, commit: dict) -> str:
     if commit["pr_number"]:
-        clean_title = re.sub(r"\s*\(#\d+\)\s*$", "", title)
-        ref = f"[#{commit['pr_number']}](https://github.com/{repo}/pull/{commit['pr_number']})"
-    else:
-        clean_title = title
-        ref = f"[`{commit['short_hash']}`](https://github.com/{repo}/commit/{commit['full_hash']})"
+        return f"[#{commit['pr_number']}](https://github.com/{repo}/pull/{commit['pr_number']})"
+    return f"[`{commit['short_hash']}`](https://github.com/{repo}/commit/{commit['full_hash']})"
 
-    return f"- {clean_title} by {author_text} in {ref}"
+
+def format_commit_line(repo: str, commits: list[dict]) -> str:
+    first = commits[0]
+    clean_title = get_clean_title(first["title"], first["pr_number"])
+    authors = ", ".join(dict.fromkeys(format_author(c) for c in commits))
+    refs = ", ".join(format_commit_ref(repo, c) for c in commits)
+    return f"- {clean_title} by {authors} in {refs}"
+
+
+def collapse_repeated_commits(commits: list[dict]) -> list[list[dict]]:
+    merged_buckets: dict[str, list[dict]] = {}
+    entries: list[list[dict]] = []
+
+    for commit in commits:
+        clean_title = get_clean_title(commit["title"], commit["pr_number"]).strip()
+        key = clean_title.lower()
+        if key in MERGE_COMMIT_TITLES:
+            if key not in merged_buckets:
+                bucket: list[dict] = []
+                merged_buckets[key] = bucket
+                entries.append(bucket)
+            merged_buckets[key].append(commit)
+        else:
+            entries.append([commit])
+
+    return entries
 
 
 def generate_notes() -> str:
@@ -307,8 +337,8 @@ def generate_notes() -> str:
         if not section_commits:
             continue
         lines.append(f"\n### {section}")
-        for commit in section_commits:
-            lines.append(format_commit_line(repo, commit))
+        for entry in collapse_repeated_commits(section_commits):
+            lines.append(format_commit_line(repo, entry))
 
     if latest_tag:
         lines.append(
