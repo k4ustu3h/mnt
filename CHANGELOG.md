@@ -13,6 +13,40 @@ and this project partially follows [Semantic Versioning](https://semver.org/spec
 - `Localized` - for updates related to translations, localization, or internationalization.
 - `Other` - for technical updates.
 
+## [v1.2.0](https://github.com/k4ustu3h/mnt/compare/v1.1.1...v1.2.0) - October 23, 2026
+
+### Added
+
+- Added an `Include Videos` toggle for NASA APOD wallpapers and video wallpaper playback support in `Wallpaper` ([@k4ustu3h](https://github.com/k4ustu3h)) ([436fa11](https://github.com/k4ustu3h/mnt/commit/436fa1192eff1cf3c0ed10eeced27ab3f678d391))
+- Added theme extraction status (`Extracting Material theme...`) with an indeterminate progress bar and disabled cancel button on the loading screen ([@k4ustu3h](https://github.com/k4ustu3h)) ([9a57789](https://github.com/k4ustu3h/mnt/commit/9a57789c80a28028ea844d32a1a6384a39f62fba))
+- Created `storageManager.js` to centralize wallpaper local storage reads and writes ([@k4ustu3h](https://github.com/k4ustu3h)) ([b33216e](https://github.com/k4ustu3h/mnt/commit/b33216e6f1b0e083c015f5bfff65e6bf56fe0b37))
+
+### Changed
+
+- Migrated NASA APOD fetching from `api.nasa.gov` to the new NASA WordPress API (`science.nasa.gov`), updating `host_permissions` in `manifest.json` and adding scroll overflow to the explanation card ([@k4ustu3h](https://github.com/k4ustu3h)) ([a858138](https://github.com/k4ustu3h/mnt/commit/a858138ef3642d0d8bb2323444f972e00b3ddc67))
+- Standardized wallpaper metadata storage across APOD, Lorem Picsum, and custom uploads so `useWallpaperInfo` reads uniformly from saved info ([@k4ustu3h](https://github.com/k4ustu3h)) ([0fc54dd](https://github.com/k4ustu3h/mnt/commit/0fc54dd41901f432f6e8c6bcdc929b0d63c98f2e))
+- Renamed `NotebookLM` to `Gemini Notebook` in Google Apps ([@k4ustu3h](https://github.com/k4ustu3h)) ([d0a0e39](https://github.com/k4ustu3h/mnt/commit/d0a0e3945c7315c13a8232ee5cb4d92ef709178d))
+
+### Improved
+
+- Enabled React Compiler (`babel-plugin-react-compiler`) and removed manual `useMemo` memoization from context providers ([@k4ustu3h](https://github.com/k4ustu3h)) ([c505997](https://github.com/k4ustu3h/mnt/commit/c50599759191dfb4e23abf54fbb19c36939f88e6)), ([856bf92](https://github.com/k4ustu3h/mnt/commit/856bf929de1f327e48ddf66d40f67ad182dfe4c5))
+- Switched `@icons-pack/react-simple-icons` imports to direct per-icon default imports for smaller bundle chunks ([@k4ustu3h](https://github.com/k4ustu3h)) ([00b0652](https://github.com/k4ustu3h/mnt/commit/00b06522d249c9f1ddfa1931de6cb0aea7bdb3a4))
+- Removed hard page reloads when switching wallpaper sources, updating wallpapers and themes reactively ([@k4ustu3h](https://github.com/k4ustu3h)) ([1ff785a](https://github.com/k4ustu3h/mnt/commit/1ff785a8f73acc8d52f9a80d528135891daf0ceb))
+- Updated `monet.js` to extract theme colors from video wallpapers and provide clearer error messages ([@k4ustu3h](https://github.com/k4ustu3h)) ([5d23f41](https://github.com/k4ustu3h/mnt/commit/5d23f4197e337bb98abeb0675d010dcc017d2449)), ([dcc0a84](https://github.com/k4ustu3h/mnt/commit/dcc0a840dde1a587f659e08bcf475172a68d38df))
+- Refactored `getWallpaperUrl.js` into modular helpers, added image load cleanup in `LoadingScreen.jsx`, and tightened button spacing in `About.jsx` ([@k4ustu3h](https://github.com/k4ustu3h)) ([e31a0b3](https://github.com/k4ustu3h/mnt/commit/e31a0b32a09812f4931e27a617be2239bcbbe24f)), ([397f025](https://github.com/k4ustu3h/mnt/commit/397f0257834abfb46187085f70ccd231c600463f)), ([8cda420](https://github.com/k4ustu3h/mnt/commit/8cda4201ca4c3dceb2d76579329d33a125b5ae94))
+
+### Fixed
+
+- Fixed video caching, MIME type detection from source URLs (`.mp4`/`.webm`), and theme color generation for video wallpapers ([@k4ustu3h](https://github.com/k4ustu3h)) ([08b613e](https://github.com/k4ustu3h/mnt/commit/08b613e3c6f84fcb14571cb46b52d9aa4e957cd8)), ([f666f45](https://github.com/k4ustu3h/mnt/commit/f666f45b6312420376c0bb10ef431d6beefbb05a))
+- Fixed wallpaper loading stopping abruptly by clearing the request timeout as soon as stream headers arrive ([@k4ustu3h](https://github.com/k4ustu3h)) ([2b21083](https://github.com/k4ustu3h/mnt/commit/2b21083b933718c6a296dbe3b4f516051e0f59ac))
+- Fixed custom local wallpaper caching by using a valid URL cache key (`https://mnt.local/custom-wallpaper`) ([@k4ustu3h](https://github.com/k4ustu3h)) ([04ddd8c](https://github.com/k4ustu3h/mnt/commit/04ddd8cee340753fe2fb5f7769174a1b594a0c1e))
+- Fixed `WallpaperInfo` split button appearance with `outlined` variants and `WidgetSwitch` label typography (`label` variant) ([@k4ustu3h](https://github.com/k4ustu3h)) ([da92be6](https://github.com/k4ustu3h/mnt/commit/da92be6e1e3f2279d142da763f13f923f1a3c935)), ([5a7e8e0](https://github.com/k4ustu3h/mnt/commit/5a7e8e0cf832e3dd5ca66b7ff68f02d552c7f3b3))
+
+### Other
+
+- Cleaned up redundant and dead code across components and wallpaper utilities ([@k4ustu3h](https://github.com/k4ustu3h)) ([e5718c6](https://github.com/k4ustu3h/mnt/commit/e5718c646eea7390897c02247c2655fd6ed54046))
+- Updated dependencies ([@k4ustu3h](https://github.com/k4ustu3h)) ([119063c](https://github.com/k4ustu3h/mnt/commit/119063c8d359922cca09999622cf69afb3b1fb51)), ([e8f1eb1](https://github.com/k4ustu3h/mnt/commit/e8f1eb1c455fe2c75db808e8127691f4e8c55b00)), ([fb7ca3b](https://github.com/k4ustu3h/mnt/commit/fb7ca3b8fd07a4691f4e2e16b06bfb93bfe0c2d2)), ([9fcfffa](https://github.com/k4ustu3h/mnt/commit/9fcfffaa6fe304a9ecb11bc7411c144c6f062e18)), ([24f0654](https://github.com/k4ustu3h/mnt/commit/24f0654fb2da01857a9390c67dda4a243ff35d60)), ([2363b9e](https://github.com/k4ustu3h/mnt/commit/2363b9ed1d876443b73041b560b3244f1131882c))
+
 ## [v1.1.1](https://github.com/k4ustu3h/mnt/compare/v1.1.0...v1.1.1) - August 12, 2026
 
 ### Added
