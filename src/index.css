@@ -20,14 +20,11 @@ body {
 }
 
 #root {
-	height: 100vh;
-	width: 100vw;
 	box-sizing: border-box;
-}
-
-m3e-theme {
 	color: var(--md-sys-color-on-surface);
 	font-family: "Google Sans Flex", sans-serif;
+	height: 100vh;
+	width: 100vw;
 }
 
 @keyframes wallpaper-reveal {

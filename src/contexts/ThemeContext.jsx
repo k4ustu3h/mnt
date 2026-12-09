@@ -1,3 +1,5 @@
+import { useEffect, useState } from "react";
+
 import { ThemeContextObj } from "@/hooks/context/useTheme";
 
 import useLocalStorage from "@/hooks/useLocalStorage";
@@ -15,8 +17,25 @@ export default function ThemeContext({ children }) {
 		"themeScheme",
 		"auto",
 	);
+	const [systemTheme, setSystemTheme] = useState(() =>
+		window.matchMedia("(prefers-color-scheme: dark)").matches
+			? "dark"
+			: "light",
+	);
+
+	useEffect(() => {
+		const mediaQuery = window.matchMedia("(prefers-color-scheme: dark)");
+		const handleChange = (e) =>
+			setSystemTheme(e.matches ? "dark" : "light");
+
+		mediaQuery.addEventListener("change", handleChange);
+		return () => mediaQuery.removeEventListener("change", handleChange);
+	}, []);
+
+	const activeTheme = themeScheme === "auto" ? systemTheme : themeScheme;
 
 	const value = {
+		activeTheme,
 		iconShape,
 		setIconShape,
 		setThemeContrast,

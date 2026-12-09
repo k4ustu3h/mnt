@@ -23,7 +23,7 @@ const getCachedWeather = () => {
 };
 
 export default function useWeather() {
-	const { themeScheme } = useTheme();
+	const { activeTheme } = useTheme();
 
 	const [weatherData, setWeatherData] = useState(() => {
 		const cachedData = getCachedWeather();
@@ -35,21 +35,6 @@ export default function useWeather() {
 			}
 		);
 	});
-
-	const [systemTheme, setSystemTheme] = useState(
-		window.matchMedia("(prefers-color-scheme: dark)").matches
-			? "dark"
-			: "light",
-	);
-
-	useEffect(() => {
-		const mediaQuery = window.matchMedia("(prefers-color-scheme: dark)");
-		const handleChange = (e) =>
-			setSystemTheme(e.matches ? "dark" : "light");
-
-		mediaQuery.addEventListener("change", handleChange);
-		return () => mediaQuery.removeEventListener("change", handleChange);
-	}, []);
 
 	useEffect(() => {
 		if (getCachedWeather()) return;
@@ -107,7 +92,6 @@ export default function useWeather() {
 		}
 	}, []);
 
-	const activeTheme = themeScheme === "auto" ? systemTheme : themeScheme;
 	const iconSrc = getIconUrl(weatherData.iconName, activeTheme);
 
 	return {

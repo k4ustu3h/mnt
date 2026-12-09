@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { createPortal } from "react-dom";
 
 import { M3eTheme } from "@m3e/react/theme";
 
@@ -14,7 +15,7 @@ import LoadingScreen from "@/components/loading/LoadingScreen";
 import Wallpaper from "@/components/layout/Wallpaper";
 
 export default function ThemeWrapper({ children }) {
-	const { themeScheme, themeContrast } = useTheme();
+	const { activeTheme, themeContrast } = useTheme();
 	const { bgUrl, isVideo, themeColor, isLoading } = useWallpaperTheme();
 
 	const [animateZoom] = useState(() => {
@@ -30,12 +31,16 @@ export default function ThemeWrapper({ children }) {
 	const finalThemeColor = themeColor || "#2962ff";
 
 	return (
-		<M3eTheme
-			color={finalThemeColor}
-			contrast={themeContrast}
-			motion="expressive"
-			scheme={themeScheme}
-		>
+		<>
+			{createPortal(
+				<M3eTheme
+					color={finalThemeColor}
+					contrast={themeContrast}
+					motion="expressive"
+					scheme={activeTheme}
+				/>,
+				document.body,
+			)}
 			{isLoading ? (
 				<LoadingScreen bgUrl={bgUrl} isVideo={isVideo} />
 			) : (
@@ -47,6 +52,6 @@ export default function ThemeWrapper({ children }) {
 					{children}
 				</Wallpaper>
 			)}
-		</M3eTheme>
+		</>
 	);
 }
