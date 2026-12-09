@@ -13,6 +13,31 @@ and this project partially follows [Semantic Versioning](https://semver.org/spec
 - `Localized` - for updates related to translations, localization, or internationalization.
 - `Other` - for technical updates.
 
+## [v1.1.1](https://github.com/k4ustu3h/mnt/compare/v1.1.0...v1.1.1) - August 12, 2026
+
+### Added
+
+- Added a linear wavy progress indicator on the loading screen showing downloaded size and percentage during slow high-resolution wallpaper downloads ([@k4ustu3h](https://github.com/k4ustu3h)) ([ea4fb6d](https://github.com/k4ustu3h/mnt/commit/ea4fb6dfd081e15f512fe59b15579e9ff31651ca))
+- Added a `Cancel Loading` button to abort ongoing wallpaper downloads and fall back to the previous wallpaper ([@k4ustu3h](https://github.com/k4ustu3h)) ([d106172](https://github.com/k4ustu3h/mnt/commit/d1061724f7df1735be2db7f19341b65d482115a1))
+- Added automatic Lorem Picsum fallback when NASA APOD fails or is cancelled with no cached fallback wallpaper available ([@k4ustu3h](https://github.com/k4ustu3h)) ([244735b](https://github.com/k4ustu3h/mnt/commit/244735bcd4b201517fc3191d2a122d99c2b508d6))
+- Added a `Sponsor on GitHub` button in the About section and configured `.github/FUNDING.yml` ([@k4ustu3h](https://github.com/k4ustu3h)) ([7238762](https://github.com/k4ustu3h/mnt/commit/72387621e5b70e233cd3ad29b21b146621577836)), ([54f8a12](https://github.com/k4ustu3h/mnt/commit/54f8a12c0fbd0ca4db4e955d81afd96dc5c84772))
+
+### Improved
+
+- Modularized wallpaper fetching, streaming download, cache management, refresh evaluation, and theme extraction into dedicated utilities (`src/utils/wallpaper/*`) and `useWallpaperTheme` ([@k4ustu3h](https://github.com/k4ustu3h)) ([27a33d4](https://github.com/k4ustu3h/mnt/commit/27a33d41f9595851a8ed507d49cf258d66e6f4f1)), ([ec9c1df](https://github.com/k4ustu3h/mnt/commit/ec9c1dfa0122f0c7a3426353fab41d5abeac5526)), ([bf40e03](https://github.com/k4ustu3h/mnt/commit/bf40e0335ff0515d348cb2aeb9902f54f6ffaade))
+
+### Fixed
+
+- Fixed NASA APOD cache handling when `media_type` is not an image by reusing the cached APOD wallpaper instead of failing ([@k4ustu3h](https://github.com/k4ustu3h)) ([57e77ef](https://github.com/k4ustu3h/mnt/commit/57e77efa8bc89dc04143c2a460750f1af2ec1c99))
+- Fixed progress indicator flickering on the loading screen by ignoring decreasing progress updates ([@k4ustu3h](https://github.com/k4ustu3h)) ([a2fc3e8](https://github.com/k4ustu3h/mnt/commit/a2fc3e87e3e93691a18e238f9e08a37677d2ad43))
+- Fixed wallpaper fetch timeout clearing prematurely after stream completion instead of once the fetch headers arrive ([@k4ustu3h](https://github.com/k4ustu3h)) ([02ff790](https://github.com/k4ustu3h/mnt/commit/02ff790835bd0807f56871db50fb3dd1b301fd94))
+- Fixed progress indicator width in the loading screen container (`width: "100%"`) ([@k4ustu3h](https://github.com/k4ustu3h)) ([7a056cd](https://github.com/k4ustu3h/mnt/commit/7a056cdde1fd139773b53a2b274afc36eb19567b))
+
+### Other
+
+- Removed leftover debug console logging from `LoadingScreen.jsx` ([@k4ustu3h](https://github.com/k4ustu3h)) ([3c43c16](https://github.com/k4ustu3h/mnt/commit/3c43c16f00835ec3f92c819e79e57b58eec52a14))
+- Updated dependencies ([@k4ustu3h](https://github.com/k4ustu3h)) ([e9f9c99](https://github.com/k4ustu3h/mnt/commit/e9f9c996f92e2bf3b8b0c7138ca25aaaf4b7041d)), ([3a0b3bf](https://github.com/k4ustu3h/mnt/commit/3a0b3bf6a2a3b98c338a3b6b622917226f85648f))
+
 ## [v1.1.0](https://github.com/k4ustu3h/mnt/compare/v1.0.0...v1.1.0) - August 3, 2026
 
 ### Added
