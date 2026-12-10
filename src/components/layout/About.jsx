@@ -12,7 +12,7 @@ export default function About() {
 	return (
 		<div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
 			<M3eLinearProgressIndicator
-				buffer-value={20}
+				bufferValue={20}
 				mode="buffer"
 				value={50}
 				variant="wavy"
