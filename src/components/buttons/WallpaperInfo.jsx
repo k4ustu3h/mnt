@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 
 import { M3eButton } from "@m3e/react/button";
+import { M3eIconButton } from "@m3e/react/icon-button";
 import { M3eSplitButton } from "@m3e/react/split-button";
 import { M3eTooltip } from "@m3e/react/tooltip";
 
@@ -50,20 +51,14 @@ export default function WallpaperInfo() {
 					Photo by {info.author}
 				</M3eButton>
 				{wallpaperSource === "apod" && (
-					<M3eButton
+					<M3eIconButton
+						aria-expanded={String(isOpen)}
 						id="wallpaper-info-toggle"
 						onClick={() => setIsOpen((prev) => !prev)}
 						slot="trailing-button"
-						variant="outlined"
 					>
-						<KeyboardArrowUp
-							size={24}
-							style={{
-								transform: isOpen ? "rotate(180deg)" : "none",
-								transition: "transform 0.2s ease",
-							}}
-						/>
-					</M3eButton>
+						<KeyboardArrowUp size={24} />
+					</M3eIconButton>
 				)}
 			</M3eSplitButton>
 			{wallpaperSource === "apod" && (
