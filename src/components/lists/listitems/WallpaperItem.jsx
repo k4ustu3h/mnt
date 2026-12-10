@@ -1,6 +1,10 @@
 import { useRef } from "react";
 
-import { M3eExpandableListItem, M3eListOption } from "@m3e/react/list";
+import {
+	M3eExpandableListItem,
+	M3eListOption,
+	M3eSelectionList,
+} from "@m3e/react/list";
 
 import {
 	EventRepeat,
@@ -17,6 +21,15 @@ import SiNasa from "@icons-pack/react-simple-icons/icons/SiNasa";
 import useWallpaper from "@/hooks/context/useWallpaper";
 
 import WidgetSwitch from "@/components/switches/WidgetSwitch";
+
+const EXPANDABLE_LAST_ITEM_STYLE = {
+	"--_list-item-bottom-container-shape":
+		"var(--_expandable-list-item-bottom-container-shape)",
+	"--_list-item-bottom-container-shape-family-end-start":
+		"var(--_expandable-list-item-bottom-container-shape-family-end-start)",
+	"--_list-item-bottom-container-shape-family-end-end":
+		"var(--_expandable-list-item-bottom-container-shape-family-end-end)",
+};
 
 export default function WallpaperItem() {
 	const {
@@ -43,6 +56,8 @@ export default function WallpaperItem() {
 			setWallpaperSource("custom");
 		} catch (error) {
 			console.error("Failed to save custom wallpaper", error);
+		} finally {
+			event.target.value = "";
 		}
 	};
 
@@ -51,74 +66,88 @@ export default function WallpaperItem() {
 			<Wallpaper size={24} slot="leading" />
 			Wallpaper
 			<div slot="items">
+				<input
+					accept="image/*"
+					onChange={handleFileUpload}
+					ref={fileInputRef}
+					style={{ display: "none" }}
+					type="file"
+				/>
 				<M3eExpandableListItem>
 					<Image size={24} slot="leading" />
 					Source
-					<div slot="items">
+					<M3eSelectionList
+						onChange={(e) => {
+							if (e.target.value && e.target.value !== "custom") {
+								setWallpaperSource(e.target.value);
+							}
+						}}
+						slot="items"
+					>
 						<M3eListOption
-							onClick={() => setWallpaperSource("random")}
 							selected={wallpaperSource === "random"}
+							value="random"
 						>
 							<WallpaperSlideshow slot="leading" size={24} />
 							Random
 						</M3eListOption>
 
 						<M3eListOption
-							onClick={() => setWallpaperSource("apod")}
 							selected={wallpaperSource === "apod"}
+							value="apod"
 						>
 							<SiNasa slot="leading" size={24} />
 							Astronomy Picture of the Day
 						</M3eListOption>
 
-						<input
-							type="file"
-							accept="image/*"
-							ref={fileInputRef}
-							style={{ display: "none" }}
-							onChange={handleFileUpload}
-						/>
 						<M3eListOption
+							onBeforeInput={(e) => e.preventDefault()}
 							onClick={() => fileInputRef.current?.click()}
 							selected={wallpaperSource === "custom"}
+							style={EXPANDABLE_LAST_ITEM_STYLE}
+							value="custom"
 						>
 							<UploadFile slot="leading" size={24} />
 							Upload Custom
 						</M3eListOption>
-					</div>
+					</M3eSelectionList>
 				</M3eExpandableListItem>
 
 				{wallpaperSource === "random" && (
 					<M3eExpandableListItem>
 						<WallpaperSlideshow size={24} slot="leading" />
 						Refresh Rate
-						<div slot="items">
-							<M3eListOption
-								onClick={() =>
-									setWallpaperRefreshRate("newTab")
+						<M3eSelectionList
+							onChange={(e) => {
+								if (e.target.value) {
+									setWallpaperRefreshRate(e.target.value);
 								}
+							}}
+							slot="items"
+						>
+							<M3eListOption
 								selected={wallpaperRefreshRate === "newTab"}
+								value="newTab"
 							>
 								<TabRecent slot="leading" size={24} />
 								New Tab
 							</M3eListOption>
 							<M3eListOption
-								onClick={() =>
-									setWallpaperRefreshRate("hourly")
-								}
 								selected={wallpaperRefreshRate === "hourly"}
+								value="hourly"
 							>
 								<Pace slot="leading" size={24} />
 								Hourly
 							</M3eListOption>
 							<M3eListOption
-								onClick={() => setWallpaperRefreshRate("daily")}
 								selected={wallpaperRefreshRate === "daily"}
+								style={EXPANDABLE_LAST_ITEM_STYLE}
+								value="daily"
 							>
 								<EventRepeat slot="leading" size={24} />
 								Daily
 							</M3eListOption>
-						</div>
+						</M3eSelectionList>
 					</M3eExpandableListItem>
 				)}
 				{wallpaperSource === "apod" && (
