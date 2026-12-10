@@ -68,7 +68,10 @@ export default function WallpaperInfo() {
 			</M3eSplitButton>
 			{wallpaperSource === "apod" && (
 				<>
-					<M3eTooltip for="wallpaper-info-toggle" position="above">
+					<M3eTooltip
+						htmlFor="wallpaper-info-toggle"
+						position="above"
+					>
 						View more info
 					</M3eTooltip>
 					<APODExplanation
