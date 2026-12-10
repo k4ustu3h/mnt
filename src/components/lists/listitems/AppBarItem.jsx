@@ -1,4 +1,4 @@
-import { M3eExpandableListItem, M3eListAction } from "@m3e/react/list";
+import { M3eExpandableListItem } from "@m3e/react/list";
 
 import { AppRegistration } from "@nine-thirty-five/material-symbols-react/rounded";
 
@@ -14,13 +14,11 @@ export default function AppBarItem() {
 			<AppRegistration size={24} slot="leading" />
 			App Bar
 			<div slot="items">
-				<M3eListAction>
-					<WidgetSwitch
-						checked={showGoogleApps}
-						label="Google Apps Folder"
-						onChange={setShowGoogleApps}
-					/>
-				</M3eListAction>
+				<WidgetSwitch
+					checked={showGoogleApps}
+					label="Google Apps Folder"
+					onChange={setShowGoogleApps}
+				/>
 			</div>
 		</M3eExpandableListItem>
 	);

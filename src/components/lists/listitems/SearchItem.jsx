@@ -1,4 +1,4 @@
-import { M3eExpandableListItem, M3eListAction } from "@m3e/react/list";
+import { M3eExpandableListItem } from "@m3e/react/list";
 
 import { Search } from "@nine-thirty-five/material-symbols-react/rounded";
 
@@ -16,13 +16,11 @@ export default function SearchItem() {
 			<Search size={24} slot="leading" />
 			Search
 			<div slot="items">
-				<M3eListAction>
-					<WidgetSwitch
-						checked={showSearchbar}
-						label="Show Searchbar"
-						onChange={setShowSearchbar}
-					/>
-				</M3eListAction>
+				<WidgetSwitch
+					checked={showSearchbar}
+					label="Show Searchbar"
+					onChange={setShowSearchbar}
+				/>
 				<ListItem>
 					<SearchOptions disabled={!showSearchbar} />
 				</ListItem>

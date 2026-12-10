@@ -1,4 +1,4 @@
-import { M3eExpandableListItem, M3eListAction } from "@m3e/react/list";
+import { M3eExpandableListItem } from "@m3e/react/list";
 
 import { Person } from "@nine-thirty-five/material-symbols-react/rounded";
 
@@ -16,13 +16,11 @@ export default function UserItem() {
 			<Person size={24} slot="leading" />
 			User
 			<div slot="items">
-				<M3eListAction>
-					<WidgetSwitch
-						checked={showGreeting}
-						label="Greeting"
-						onChange={setShowGreeting}
-					/>
-				</M3eListAction>
+				<WidgetSwitch
+					checked={showGreeting}
+					label="Greeting"
+					onChange={setShowGreeting}
+				/>
 				<ListItem>
 					<UsernameField disabled={!showGreeting} />
 				</ListItem>

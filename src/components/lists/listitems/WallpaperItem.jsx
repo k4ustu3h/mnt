@@ -1,10 +1,6 @@
 import { useRef } from "react";
 
-import {
-	M3eExpandableListItem,
-	M3eListAction,
-	M3eListOption,
-} from "@m3e/react/list";
+import { M3eExpandableListItem, M3eListOption } from "@m3e/react/list";
 
 import {
 	EventRepeat,
@@ -126,13 +122,11 @@ export default function WallpaperItem() {
 					</M3eExpandableListItem>
 				)}
 				{wallpaperSource === "apod" && (
-					<M3eListAction>
-						<WidgetSwitch
-							checked={apodIncludeVideo}
-							label="Include Videos"
-							onChange={setApodIncludeVideo}
-						/>
-					</M3eListAction>
+					<WidgetSwitch
+						checked={apodIncludeVideo}
+						label="Include Videos"
+						onChange={setApodIncludeVideo}
+					/>
 				)}
 			</div>
 		</M3eExpandableListItem>

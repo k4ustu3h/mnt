@@ -1,4 +1,4 @@
-import { M3eExpandableListItem, M3eListAction } from "@m3e/react/list";
+import { M3eExpandableListItem } from "@m3e/react/list";
 
 import { Widgets } from "@nine-thirty-five/material-symbols-react/rounded";
 
@@ -15,20 +15,16 @@ export default function WidgetsItem() {
 			<Widgets size={24} slot="leading" />
 			Widgets
 			<div slot="items">
-				<M3eListAction>
-					<WidgetSwitch
-						checked={showScallop}
-						label="Clock Widget"
-						onChange={setShowScallop}
-					/>
-				</M3eListAction>
-				<M3eListAction>
-					<WidgetSwitch
-						checked={showWeather}
-						label="Weather Widget"
-						onChange={setShowWeather}
-					/>
-				</M3eListAction>
+				<WidgetSwitch
+					checked={showScallop}
+					label="Clock Widget"
+					onChange={setShowScallop}
+				/>
+				<WidgetSwitch
+					checked={showWeather}
+					label="Weather Widget"
+					onChange={setShowWeather}
+				/>
 			</div>
 		</M3eExpandableListItem>
 	);
