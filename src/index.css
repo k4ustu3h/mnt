@@ -35,3 +35,20 @@ body {
 		transform: scale(1.1);
 	}
 }
+
+.monochrome-icon-shape {
+	transform: scale(1);
+	transition: transform var(--md-sys-motion-spring-fast-spatial);
+}
+
+.monochrome-icon-shape:hover {
+	transform: scale(1.1);
+}
+
+.icon-shapes-scroll {
+	scrollbar-width: none;
+}
+
+.icon-shapes-scroll:hover {
+	scrollbar-width: thin;
+}

@@ -1,5 +1,3 @@
-import { useState } from "react";
-
 import { M3eShape } from "@m3e/react/shape";
 import { M3eHeading } from "@m3e/react/heading";
 
@@ -7,7 +5,6 @@ import useTheme from "@/hooks/context/useTheme";
 
 export default function MonochromeIcon({ children, name, url }) {
 	const { iconShape } = useTheme();
-	const [isHovered, setIsHovered] = useState(false);
 
 	const shapeSize = 52;
 
@@ -21,14 +18,10 @@ export default function MonochromeIcon({ children, name, url }) {
 			}}
 		>
 			<M3eShape
+				className="monochrome-icon-shape"
 				name={iconShape || "circle"}
-				onMouseEnter={() => setIsHovered(true)}
-				onMouseLeave={() => setIsHovered(false)}
 				style={{
 					height: shapeSize,
-					transform: isHovered ? "scale(1.1)" : "scale(1)",
-					transition:
-						"transform var(--md-sys-motion-spring-fast-spatial)",
 					width: shapeSize,
 				}}
 			>

@@ -1,5 +1,3 @@
-import { useState } from "react";
-
 import { M3eCard } from "@m3e/react/card";
 import { M3eShape } from "@m3e/react/shape";
 
@@ -9,13 +7,11 @@ const SHAPES = ["circle", "square", "4-sided-cookie", "7-sided-cookie", "arch"];
 
 export default function IconShapes() {
 	const { iconShape, setIconShape } = useTheme();
-	const [isHovered, setIsHovered] = useState(false);
 
 	return (
 		<M3eCard>
 			<div
-				onMouseEnter={() => setIsHovered(true)}
-				onMouseLeave={() => setIsHovered(false)}
+				className="icon-shapes-scroll"
 				style={{
 					boxSizing: "border-box",
 					display: "flex",
@@ -24,7 +20,6 @@ export default function IconShapes() {
 					overflowX: "auto",
 					paddingInline: 16,
 					paddingTop: 20,
-					scrollbarWidth: isHovered ? "thin" : "none",
 				}}
 			>
 				{SHAPES.map((shapeName) => {
@@ -51,8 +46,6 @@ export default function IconShapes() {
 									"--m3e-shape-transition":
 										"var(--md-sys-motion-spring-fast-spatial)",
 									height: "100%",
-									transition:
-										"all var(--md-sys-motion-spring-fast-effects)",
 									width: "100%",
 								}}
 							/>
