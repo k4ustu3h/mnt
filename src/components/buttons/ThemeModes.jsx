@@ -15,25 +15,23 @@ export default function ThemeModes() {
 	const { themeScheme, setThemeScheme } = useTheme();
 
 	return (
-		<M3eSegmentedButton style={{ paddingBlockEnd: 8 }}>
-			<M3eButtonSegment
-				onClick={() => setThemeScheme("dark")}
-				checked={themeScheme === "dark"}
-			>
+		<M3eSegmentedButton
+			onChange={(e) => {
+				if (e.target.value) {
+					setThemeScheme(e.target.value);
+				}
+			}}
+			style={{ paddingBlockEnd: 8 }}
+		>
+			<M3eButtonSegment checked={themeScheme === "dark"} value="dark">
 				<DarkMode slot="icon" />
 				Dark
 			</M3eButtonSegment>
-			<M3eButtonSegment
-				onClick={() => setThemeScheme("light")}
-				checked={themeScheme === "light"}
-			>
+			<M3eButtonSegment checked={themeScheme === "light"} value="light">
 				<LightMode slot="icon" />
 				Light
 			</M3eButtonSegment>
-			<M3eButtonSegment
-				onClick={() => setThemeScheme("auto")}
-				checked={themeScheme === "auto"}
-			>
+			<M3eButtonSegment checked={themeScheme === "auto"} value="auto">
 				<Computer slot="icon" />
 				System
 			</M3eButtonSegment>

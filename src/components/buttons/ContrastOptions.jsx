@@ -9,22 +9,29 @@ export default function ContrastOptions() {
 	const { themeContrast, setThemeContrast } = useTheme();
 
 	return (
-		<M3eSegmentedButton style={{ paddingBlockEnd: 8 }}>
+		<M3eSegmentedButton
+			onChange={(e) => {
+				if (e.target.value) {
+					setThemeContrast(e.target.value);
+				}
+			}}
+			style={{ paddingBlockEnd: 8 }}
+		>
 			<M3eButtonSegment
-				onClick={() => setThemeContrast("standard")}
 				checked={themeContrast === "standard"}
+				value="standard"
 			>
 				Standard
 			</M3eButtonSegment>
 			<M3eButtonSegment
-				onClick={() => setThemeContrast("medium")}
 				checked={themeContrast === "medium"}
+				value="medium"
 			>
 				Medium
 			</M3eButtonSegment>
 			<M3eButtonSegment
-				onClick={() => setThemeContrast("high")}
 				checked={themeContrast === "high"}
+				value="high"
 			>
 				High
 			</M3eButtonSegment>
